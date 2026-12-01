@@ -43,6 +43,10 @@ author:
     fullname: Daniel Van Geest
     organization: CryptoNext Security
     email: daniel.vangeest@cryptonext-security.com
+ -
+    fullname: Stefan-Lukas Gazdag
+    organization: genua GmbH
+    email: ietf@gazdag.de
 
 normative:
   RFC5280:
@@ -319,6 +323,15 @@ protocols (for example, in TLS handshakes) or OCSP responder keys.
 Unless the number of signatures generated with such a key can be
 bounded reliably, SLH-DSA-FEW MUST NOT be used for that key.
 
+Operators need to consider key exhaustion due to malfunction or compromise.
+Thus the maximum exhaustion rate and the respective lifetime for a specific
+use-case and signing device have to be taken into account in case of e.g. a
+software defect like a signing loop, a misconfiguration or a compromised system.
+Operators SHOULD implement a counter that increases with each signature
+generation regardless of the resulting output or use some form of rate limiting.
+After reaching the maximum limit, possibly considering a security margin,
+the signing device MUST NOT execute any further signature generation.
+
 
 # Security Considerations {#sec-cons}
 
@@ -354,6 +367,21 @@ hypertree to speed up signing is permitted and does not affect the
 security properties of the algorithm. Cached values need to be
 protected against modification, since corrupted values lead to invalid
 signatures.
+
+For some rough estimations on the lifetime and suitability for some
+exemplary use-cases see {{tab-usecases}}.
+
+| Use case | Typical signing rate | Time until 2^24 | Suitability |
+|----------|----------------------|-----------------|------------|
+| Root CA, offline CA | < 100 per year | > 100,000 years | Suitable if signing rate is as low |
+| Firmware or software release signing | < 10,000 per year | > 1,600 years | Suitable |
+| CRL issuance | 1 to 24 per day | > 1,900 years | Suitable if signing rate is as low |
+| Issuing CA with limited issuance (e.g. enterprise PKI) | 1 to 1,000 per day | approx. 46 to 45,900 years | Suitable if signatures are counted and the limit is enforced |
+| Automated code signing (e.g. per CI/CD build) | 1,000 to 100,000 per day | approx. 5.5 months to 46 years | Suitable if signatures are counted and the limit is enforced |
+| Issuing CA with high-volume issuance (e.g., public Web PKI) | 100,000 to 10,000,000 per day | approx. 1.7 to 168 days | Not suitable |
+| OCSP responder signing per response | 10 to 10,000 per second | approx. 28 minutes to 19 days | Not suitable |
+| Online authentication (e.g. TLS, SSH, IKEv2 handshakes) | e.g. 10,000 per second | approx. 28 minutes | Not suitable |
+{: #tab-usecases title="Suitability of Typical Use Cases"}
 
 
 # IANA Considerations {#iana}
