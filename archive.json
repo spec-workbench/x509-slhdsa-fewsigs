@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T12:30:38.213533+00:00",
+  "timestamp": "2026-12-15T18:59:36.699954+00:00",
   "repo": "spec-workbench/x509-slhdsa-fewsigs",
   "labels": [
     {
@@ -1038,26 +1038,91 @@
       "id": "PR_kwDOVgM2N88AAAABTRX8mw",
       "title": "Added considerations for the lifetime and key exhaustion",
       "url": "https://github.com/spec-workbench/x509-slhdsa-fewsigs/pull/2",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "exception42",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Added considerations in operations and security considerations regarding the lifetime of keys and possible key exhaustion.",
       "createdAt": "2026-12-01T14:56:07Z",
-      "updatedAt": "2026-12-01T14:57:32Z",
+      "updatedAt": "2026-12-15T17:45:58Z",
+      "baseRepository": "spec-workbench/x509-slhdsa-fewsigs",
+      "baseRefName": "main",
+      "baseRefOid": "f90b11818ca46d0d1155c85d9042011b07d10257",
+      "headRepository": "spec-workbench/x509-slhdsa-fewsigs",
+      "headRefName": "changes-sg",
+      "headRefOid": "60ca026d7efb83b98c0ae2c948e7a67aacb6f6ca",
+      "closedAt": "2026-12-15T17:45:58Z",
+      "mergedAt": "2026-12-15T17:45:58Z",
+      "mergedBy": "FelixKnopp",
+      "mergeCommit": {
+        "oid": "920341972e362c55f6d70e401265329cead7a4c5"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOVgM2N88AAAABeYE0kA",
+          "commit": {
+            "abbreviatedOid": "c2d7cd8"
+          },
+          "author": "BashiriK",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "I just have one comment. I like the table! Thank you!",
+          "createdAt": "2026-12-14T15:18:49Z",
+          "updatedAt": "2026-12-14T15:24:46Z",
+          "comments": [
+            {
+              "originalPosition": 22,
+              "body": "```suggestion\n```\nThis is an important point, but after long discussions we decided to not demand a counter explicitly. Our thoughts were the following: If you need a counter, to use SLH-DSA-Few securely, then do not use SLH-DSA-Few but LMS or XMSS. \n\nDo you agree? ",
+              "createdAt": "2026-12-14T15:18:49Z",
+              "updatedAt": "2026-12-14T15:24:46Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOVgM2N88AAAABWzOF_g",
+      "title": "[FK] Move usage guidance from Operational into Security Considerations",
+      "url": "https://github.com/spec-workbench/x509-slhdsa-fewsigs/pull/3",
+      "state": "MERGED",
+      "author": "FelixKnopp",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Move SLH-DSA-FEW usage guidance text passage from Operational Considerations to Security Considerations to get a better logical flow and more consistency.",
+      "createdAt": "2026-12-14T15:48:23Z",
+      "updatedAt": "2026-12-15T17:34:17Z",
       "baseRepository": "spec-workbench/x509-slhdsa-fewsigs",
       "baseRefName": "main",
       "baseRefOid": "262f229fcb8de2a684d37b5d6215cc17cc187745",
       "headRepository": "spec-workbench/x509-slhdsa-fewsigs",
-      "headRefName": "changes-sg",
-      "headRefOid": "c2d7cd89419411f61f82f05d9b674f59924c519e",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefName": "changes-fk",
+      "headRefOid": "2b56d56560a84fdafed2308bc422291e862db248",
+      "closedAt": "2026-12-14T16:08:09Z",
+      "mergedAt": "2026-12-14T16:08:09Z",
+      "mergedBy": "FelixKnopp",
+      "mergeCommit": {
+        "oid": "f90b11818ca46d0d1155c85d9042011b07d10257"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOVgM2N88AAAABeY5r4Q",
+          "commit": {
+            "abbreviatedOid": "2b56d56"
+          },
+          "author": "BashiriK",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-14T16:04:41Z",
+          "updatedAt": "2026-12-14T16:04:41Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
