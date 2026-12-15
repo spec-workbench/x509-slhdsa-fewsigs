@@ -6,12 +6,12 @@ Limited Additional Mechanisms for PKIX and SMIME              K. Bashiri
 Internet-Draft                                                  F. Knopp
 Updates: 9909 (if approved)                                          BSI
 Intended status: Standards Track                             S. Kousidis
-Expires: 4 June 2027                                             TH Köln
+Expires: 18 June 2027                                            TH Köln
                                                              D. V. Geest
                                                      CryptoNext Security
                                                                S. Gazdag
                                                               genua GmbH
-                                                         1 December 2026
+                                                        15 December 2026
 
 
 Internet X.509 Public Key Infrastructure: Algorithm Identifiers for SLH-
@@ -63,7 +63,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -298,11 +298,7 @@ Table of Contents
    compromise.  Thus the maximum exhaustion rate and the respective
    lifetime for a specific use-case and signing device have to be taken
    into account in case of e.g. a software defect like a signing loop, a
-   misconfiguration or a compromised system.  Operators SHOULD implement
-   a counter that increases with each signature generation regardless of
-   the resulting output or use some form of rate limiting.  After
-   reaching the maximum limit, possibly considering a security margin,
-   the signing device MUST NOT execute any further signature generation.
+   misconfiguration or a compromised system.
 
 6.  Security Considerations
 
