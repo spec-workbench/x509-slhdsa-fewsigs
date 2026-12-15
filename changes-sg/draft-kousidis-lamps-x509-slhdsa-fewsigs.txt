@@ -287,13 +287,6 @@ Table of Contents
    The usage and security requirements in Section 3 of [SP800-230]
    apply; see also Section 6.
 
-   SLH-DSA-FEW is not suited for keys that sign on demand in response to
-   external requests, such as keys used for authentication in
-   interactive protocols (for example, in TLS handshakes) or OCSP
-   responder keys.  Unless the number of signatures generated with such
-   a key can be bounded reliably, SLH-DSA-FEW MUST NOT be used for that
-   key.
-
    Operators need to consider key exhaustion due to malfunction or
    compromise.  Thus the maximum exhaustion rate and the respective
    lifetime for a specific use-case and signing device have to be taken
