@@ -1491,16 +1491,23 @@ instead.<a href="#section-6-3" class="pilcrow">¶</a></p>
 For a CA key, this
 includes signatures on certificates, CRLs, and, if the CA key is also
 used for this purpose, OCSP responses.
-Because of this, SLH-DSA-FEW is best suited to keys that sign few
-objects, for example a code signing key or a CA key with a low issuance
-volume.<a href="#section-6-4" class="pilcrow">¶</a></p>
-<p id="section-6-5">According to <span>[<a href="#SP800-230" class="cite xref">SP800-230</a>]</span>, caching parts of or the whole SLH-DSA
+Because of this, SLH-DSA-FEW is best suited to keys that produce a
+small and predictable number of signatures over their lifetime, such
+as code-signing keys or CA keys with a low issuance volume.<a href="#section-6-4" class="pilcrow">¶</a></p>
+<p id="section-6-5">SLH-DSA-FEW is not suitable for keys that sign on demand, where
+external requests rather than the key holder decide how many
+signatures are produced. Examples include keys used for
+authentication in interactive protocols, such as TLS, and OCSP
+responder keys. SLH-DSA-FEW <span class="bcp14">MUST NOT</span> be used for such a key unless
+the number of signatures it produces can be reliably bounded below
+2^24.<a href="#section-6-5" class="pilcrow">¶</a></p>
+<p id="section-6-6">According to <span>[<a href="#SP800-230" class="cite xref">SP800-230</a>]</span>, caching parts of or the whole SLH-DSA
 hypertree to speed up signing is permitted and does not affect the
 security properties of the algorithm. Cached values need to be
 protected against modification, since corrupted values lead to invalid
-signatures.<a href="#section-6-5" class="pilcrow">¶</a></p>
-<p id="section-6-6">For some rough estimations on the lifetime and suitability for some
-exemplary use-cases see <a href="#tab-usecases" class="auto internal xref">Table 1</a>.<a href="#section-6-6" class="pilcrow">¶</a></p>
+signatures.<a href="#section-6-6" class="pilcrow">¶</a></p>
+<p id="section-6-7">For some rough estimations on the lifetime and suitability for some
+exemplary use-cases see <a href="#tab-usecases" class="auto internal xref">Table 1</a>.<a href="#section-6-7" class="pilcrow">¶</a></p>
 <span id="name-suitability-of-typical-use-"></span><div id="tab-usecases">
 <table class="center" id="table-1">
         <caption>
