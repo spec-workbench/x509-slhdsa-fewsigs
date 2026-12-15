@@ -6,10 +6,12 @@ Limited Additional Mechanisms for PKIX and SMIME              K. Bashiri
 Internet-Draft                                                  F. Knopp
 Updates: 9909 (if approved)                                          BSI
 Intended status: Standards Track                             S. Kousidis
-Expires: 17 June 2027                                            TH Köln
+Expires: 18 June 2027                                            TH Köln
                                                              D. V. Geest
                                                      CryptoNext Security
-                                                        14 December 2026
+                                                               S. Gazdag
+                                                              genua GmbH
+                                                        15 December 2026
 
 
 Internet X.509 Public Key Infrastructure: Algorithm Identifiers for SLH-
@@ -61,7 +63,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 17 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -142,7 +144,7 @@ Table of Contents
       |        [CSOR].
       |  
       |     *  [SP800-230] is an initial public draft.  The parameter
-      |        set names, the values in Table 1, and the signature limit
+      |        set names, the values in Table 2, and the signature limit
       |        need to be re-verified against the final publication.
       |  
       |     *  Whether HashSLH-DSA-FEW identifiers are needed, and
@@ -243,7 +245,7 @@ Table of Contents
    The following sections of [RFC9909] apply to the id-slh-dsa-*-24 and
    id-hash-slh-dsa-*-24-* object identifiers in the same way as to the
    id-slh-dsa-* and id-hash-slh-dsa-* object identifiers, respectively,
-   with the sizes in Table 1:
+   with the sizes in Table 2:
 
    *  SLH-DSA Signatures (Section 4 of [RFC9909]).  Signatures are
       generated and verified with the algorithms of [FIPS205] named
@@ -285,6 +287,12 @@ Table of Contents
    The usage and security requirements in Section 3 of [SP800-230]
    apply; see also Section 6.
 
+   Operators need to consider key exhaustion due to malfunction or
+   compromise.  Thus the maximum exhaustion rate and the respective
+   lifetime for a specific use-case and signing device have to be taken
+   into account in case of e.g. a software defect like a signing loop, a
+   misconfiguration or a compromised system.
+
 6.  Security Considerations
 
    The Security Considerations of [RFC9909] apply, except as changed
@@ -294,7 +302,7 @@ Table of Contents
    instead of the 2^64 stated in [RFC9909].
 
    Beyond 2^24 signatures, the security of the key is no longer
-   guaranteed to meet the security category listed in Table 1.  A
+   guaranteed to meet the security category listed in Table 2.  A
    relying party cannot detect that the limit has been exceeded: neither
    a certificate nor a signature reveals how many signatures have been
    generated with a key, and a forgery made possible by exceeding the
@@ -326,6 +334,53 @@ Table of Contents
    security properties of the algorithm.  Cached values need to be
    protected against modification, since corrupted values lead to
    invalid signatures.
+
+   For some rough estimations on the lifetime and suitability for some
+   exemplary use-cases see Table 1.
+
+    +===================+============+============+===================+
+    | Use case          | Typical    | Time until | Suitability       |
+    |                   | signing    | 2^24       |                   |
+    |                   | rate       |            |                   |
+    +===================+============+============+===================+
+    | Root CA, offline  | < 100 per  | > 100,000  | Suitable if       |
+    | CA                | year       | years      | signing rate is   |
+    |                   |            |            | as low            |
+    +-------------------+------------+------------+-------------------+
+    | Firmware or       | < 10,000   | > 1,600    | Suitable          |
+    | software release  | per year   | years      |                   |
+    | signing           |            |            |                   |
+    +-------------------+------------+------------+-------------------+
+    | CRL issuance      | 1 to 24    | > 1,900    | Suitable if       |
+    |                   | per day    | years      | signing rate is   |
+    |                   |            |            | as low            |
+    +-------------------+------------+------------+-------------------+
+    | Issuing CA with   | 1 to 1,000 | approx. 46 | Suitable if       |
+    | limited issuance  | per day    | to 45,900  | signatures are    |
+    | (e.g. enterprise  |            | years      | counted and the   |
+    | PKI)              |            |            | limit is enforced |
+    +-------------------+------------+------------+-------------------+
+    | Automated code    | 1,000 to   | approx.    | Suitable if       |
+    | signing (e.g. per | 100,000    | 5.5 months | signatures are    |
+    | CI/CD build)      | per day    | to 46      | counted and the   |
+    |                   |            | years      | limit is enforced |
+    +-------------------+------------+------------+-------------------+
+    | Issuing CA with   | 100,000 to | approx.    | Not suitable      |
+    | high-volume       | 10,000,000 | 1.7 to 168 |                   |
+    | issuance (e.g.,   | per day    | days       |                   |
+    | public Web PKI)   |            |            |                   |
+    +-------------------+------------+------------+-------------------+
+    | OCSP responder    | 10 to      | approx. 28 | Not suitable      |
+    | signing per       | 10,000 per | minutes to |                   |
+    | response          | second     | 19 days    |                   |
+    +-------------------+------------+------------+-------------------+
+    | Online            | e.g.       | approx. 28 | Not suitable      |
+    | authentication    | 10,000 per | minutes    |                   |
+    | (e.g. TLS, SSH,   | second     |            |                   |
+    | IKEv2 handshakes) |            |            |                   |
+    +-------------------+------------+------------+-------------------+
+
+                 Table 1: Suitability of Typical Use Cases
 
 7.  IANA Considerations
 
@@ -733,7 +788,7 @@ Appendix B.  Security Strengths
    The SLH-DSA-FEW parameter sets are defined for NIST security
    categories 1, 3, and 5; see Appendix B of [RFC9909] for the
    definition of the categories.  The resulting signature, public key,
-   and private key sizes in bytes are listed in Table 1.  The HashSLH-
+   and private key sizes in bytes are listed in Table 2.  The HashSLH-
    DSA-FEW parameter sets have the same values as the Pure SLH-DSA-FEW
    equivalents.  These parameter sets are only secure for up to 2^24
    signatures per key; see Section 6.
@@ -755,7 +810,7 @@ Appendix B.  Security Strengths
    | id-(hash-)slh-dsa-shake-256-24 | 5        | 14944 | 64   | 128   |
    +--------------------------------+----------+-------+------+-------+
 
-                 Table 1: SLH-DSA-FEW Security Strengths
+                 Table 2: SLH-DSA-FEW Security Strengths
 
 Appendix C.  Examples
 
@@ -789,3 +844,8 @@ Authors' Addresses
    Daniel Van Geest
    CryptoNext Security
    Email: daniel.vangeest@cryptonext-security.com
+
+
+   Stefan-Lukas Gazdag
+   genua GmbH
+   Email: ietf@gazdag.de
