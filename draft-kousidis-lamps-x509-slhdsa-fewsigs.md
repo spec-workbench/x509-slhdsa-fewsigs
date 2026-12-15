@@ -354,9 +354,17 @@ All signing operations made with the key count against the limit.
 For a CA key, this
 includes signatures on certificates, CRLs, and, if the CA key is also
 used for this purpose, OCSP responses.
-Because of this, SLH-DSA-FEW is best suited to keys that sign few
-objects, for example a code signing key or a CA key with a low issuance
-volume.
+Because of this, SLH-DSA-FEW is best suited to keys that produce a
+small and predictable number of signatures over their lifetime, such
+as code-signing keys or CA keys with a low issuance volume.
+
+SLH-DSA-FEW is not suitable for keys that sign on demand, where
+external requests rather than the key holder decide how many
+signatures are produced. Examples include keys used for
+authentication in interactive protocols, such as TLS, and OCSP
+responder keys. SLH-DSA-FEW MUST NOT be used for such a key unless
+the number of signatures it produces can be reliably bounded below
+2^24.
 
 According to {{SP800-230}}, caching parts of or the whole SLH-DSA
 hypertree to speed up signing is permitted and does not affect the
