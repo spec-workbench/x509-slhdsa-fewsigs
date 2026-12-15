@@ -327,10 +327,6 @@ Operators need to consider key exhaustion due to malfunction or compromise.
 Thus the maximum exhaustion rate and the respective lifetime for a specific
 use-case and signing device have to be taken into account in case of e.g. a
 software defect like a signing loop, a misconfiguration or a compromised system.
-Operators SHOULD implement a counter that increases with each signature
-generation regardless of the resulting output or use some form of rate limiting.
-After reaching the maximum limit, possibly considering a security margin,
-the signing device MUST NOT execute any further signature generation.
 
 
 # Security Considerations {#sec-cons}
