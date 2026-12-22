@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T04:16:56.380672+00:00",
+  "timestamp": "2026-12-22T06:00:20.452526+00:00",
   "repo": "spec-workbench/x509-slhdsa-fewsigs",
   "labels": [
     {
@@ -54,7 +54,58 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "number": 4,
+      "id": "I_kwDOVgM2N88AAAABqst15g",
+      "title": "Discussion: Should the document address the overuse tolerance?",
+      "url": "https://github.com/spec-workbench/x509-slhdsa-fewsigs/issues/4",
+      "state": "OPEN",
+      "author": "FelixKnopp",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "**Description**\n\nThe question of whether and how to address the overuse tolerance in the document remains open for discussion.\n\nWhile the NIST document deliberately excludes this aspect and instead emphasizes that the signature limit must never be exceeded during a signing key\u2019s lifetime, it may be worth considering whether our document should provide additional guidance on this topic.\n\nThe main question is whether discussing the overuse tolerance falls within the scope and purpose of this document or whether it should be addressed separately.\n\n**Discussion points**\n- Should the document explicitly address the overuse tolerance?\n- Would including guidance on this topic provide meaningful additional value?\n- Alternatively, should we follow the NIST approach and leave this aspect out of scope?\n\n**Goal**\n\nReach a consensus on whether addressing the overuse tolerance is appropriate within the scope of this document.",
+      "createdAt": "2026-12-21T15:55:22Z",
+      "updatedAt": "2026-12-21T15:55:22Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 5,
+      "id": "I_kwDOVgM2N88AAAABqsxKpw",
+      "title": "Discussion: Should performance considerations be included in the document and if yes how?",
+      "url": "https://github.com/spec-workbench/x509-slhdsa-fewsigs/issues/5",
+      "state": "OPEN",
+      "author": "FelixKnopp",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [
+        "FelixKnopp"
+      ],
+      "labels": [],
+      "body": "**Description**\n\nPerformance considerations could provide valuable additional guidance when evaluating and selecting hash-based signature parameter sets.\n\nIn particular, information about signing and verification performance could help readers better understand the practical implications of choosing different parameter sets.\n\nHowever, it is worth discussing whether such considerations belong in this document or whether they should be covered in a separate document or reference.\n\n**Discussion points**\n- Would including performance considerations add meaningful value to the document?\n- Which performance metrics would be relevant (e.g., signing time, verification time, memory requirements) and how would the benchmrking process look like (how many repetitions, which setup)?\n- Should performance guidance be included directly or maintained separately?\n\n**Goal**\n\nDetermine whether performance considerations should be part of this document and, if so, establish an appropriate scope.",
+      "createdAt": "2026-12-21T15:57:49Z",
+      "updatedAt": "2026-12-21T16:04:26Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 6,
+      "id": "I_kwDOVgM2N88AAAABqs1EqA",
+      "title": "Evaluate the introduction of an additional parameter set with lower signing limit",
+      "url": "https://github.com/spec-workbench/x509-slhdsa-fewsigs/issues/6",
+      "state": "OPEN",
+      "author": "FelixKnopp",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "**Description**\n\nIt may be worth considering the introduction of an additional parameter set with a lower security level, potentially targetingna \\(2^{10}\\) limit.\n\nSuch a parameter set could offer practical advantages, particularly in terms of signature size.\n\nPrevious discussions suggested that reducing the security level to \\(2^{10}\\) might only result in a reduction of a few hundred bytes in signature size. This assumption should be revisited and verified.\n\n**Discussion points**\n- What would be the actual signature size reduction when introducing a parameter set targeting approximately \\(2^{10}\\)?\n- Is the reduction significant enough to justify the addition of the parameter set?\n- Are there other practical benefits or drawbacks to consider?\n- Would introducing such a parameter set be appropriate within the scope of this document?\n\n**Goal**\n\nEvaluate the practical benefits and security implications of introducing an additional parameter set and decide whether to pursue this proposal.",
+      "createdAt": "2026-12-21T16:00:34Z",
+      "updatedAt": "2026-12-21T16:43:10Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
   "pulls": [
     {
       "number": 1,
